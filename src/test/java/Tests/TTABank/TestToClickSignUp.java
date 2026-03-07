@@ -1,26 +1,33 @@
 package Tests.TTABank;
 
+import Base.CommonToAllTest;
+import Driver.DriverManager;
 import Pages.TTABank.LoginPage;
 import Pages.TTABank.SignUp;
 import Utils.PropertiesReader;
 import Utils.WaitHelper;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import io.qameta.allure.Description;
+import io.qameta.allure.Owner;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-public class TestToClickSignUp {
-    @Test
+public class TestToClickSignUp extends CommonToAllTest {
+
+    private static final Logger logger = LogManager.getLogger(TestToClickSignUp.class);
+    @Owner("Atif")
+    @Description("Verify that user is able to click SignUp link")
+    @Test(priority = 1)
     public void VerifyClickSignUp(){
-        System.setProperty("webdriver.gecko.driver",
-                "D:\\PromodDutta\\SeleniumLearnATB14X\\geckodriver.exe");
-        WebDriver driver=new FirefoxDriver();
-        LoginPage loginPage=new LoginPage(driver);
-        loginPage.signUP();
-        WaitHelper.waitImplicitWait(driver,2000);
-        SignUp signUp= new SignUp(driver);
+        logger.info("Starting the Testcases 'VerifyClickSignUp'");
+        LoginPage loginPage=new LoginPage(DriverManager.getDriver());
+        loginPage.ClickSignUP();
+        WaitHelper.waitImplicitWait(DriverManager.getDriver(),2000);
+        SignUp signUp= new SignUp(DriverManager.getDriver());
         String getText=signUp.getElement();
         Assert.assertEquals(getText, PropertiesReader.raedKey("CreateAccountBtnText"));
+        logger.info("End of the Testcases 'VerifyClickSignUp'");
     }
+
 }

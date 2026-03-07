@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="mainSuite" use-default-listeners="true">
+    <test name="mainTest">
+        <classes>
+            <class name="Tests.TTABank.TestSignUp"></class>
+            <class name="Tests.TTABank.AddBeneficiary"></class>
+        </classes>
+    </test>
+    <listeners>
+        <listener class-name="Listeners.RetryListener"></listener>
+        <listener class-name="Listeners.ScreenshotListener"></listener>
+    </listeners>
+    
+</suite>

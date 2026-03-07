@@ -13,10 +13,11 @@ public class LoginPage {
 
     //Locators
 
+
     private By SignUpLink= By.xpath("//button[text()='Sign Up']");
 
     //Actions
-    public void signUP(){
+    public void ClickSignUP(){
         driver.get(PropertiesReader.raedKey("TTAURL"));
         try {
             Thread.sleep(3000);

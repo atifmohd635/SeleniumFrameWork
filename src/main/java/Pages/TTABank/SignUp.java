@@ -17,11 +17,19 @@ public class SignUp {
     private By FullName= By.xpath("//input[@placeholder= 'John Doe']");
     private By EmailAddress= By.xpath("//input[@placeholder= 'you@example.com']");
     private By Password= By.xpath("//input[@type= 'password']");
+
+    public By getCreateAccountBtn() {
+        return CreateAccountBtn;
+    }
+
     private By CreateAccountBtn= By.xpath("//button[text()='Create Account']");
 
     //Actions
-    public void signUP(String name, String email, String Pass){
-        driver.get(PropertiesReader.raedKey("TTAURL"));
+    public void signUPMethod(String name, String email, String Pass){
+        driver.findElement(FullName).sendKeys(name);
+        driver.findElement(EmailAddress).sendKeys(email);
+        driver.findElement(Password).sendKeys(Pass);
+        driver.findElement(CreateAccountBtn).click();
     }
     public String getElement(){
         return driver.findElement(CreateAccountBtn).getText();
